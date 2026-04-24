@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Query Results</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="jumbotron">
+            <h1 class="display-4">Your Monthly Savings !</h1>
+            <p class="lead">Total Time Electricity Saved: {{ total_time_saved_hours }} hours</p>
+            <hr class="my-4">
+            <p>If we consider 9.4 rupee/unit it will be <b>{{total_time_saved_hours * 9.4}}</b> rupees for the period of savings.</p>
+        </div>
+
+        <h2>Day-wise Savings</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Savings (hours)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for date, savings in day_savings.items() %}
+                <tr>
+                    <td>{{ date }}</td>
+                    <td>{{ savings }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
